@@ -27,7 +27,8 @@ description: >
   - 4.4 Scatter Plots & Timeseries
   - 4.5 Periodic Variance Overlays
   - 4.6 Multi-Layered State Snapshots
-  - 4.7 Raster Plots, Animations & Utilities
+  - 4.7 Raster Plots
+  - 4.8 Animations & Utilities
 - 5. Exhaustive Plotting Constraints
 
 # 2. System Directives & Communication
@@ -93,12 +94,26 @@ Visual encodings MUST be strictly mapped to semantic roles globally.
   - **Background**: Three faint marginal histograms (quantity/demand distribution along x-axis, actual price on y-axis, modelled price on y-axis) drawn with low alpha.
   - **Overlays**: Two horizontal marker lines pinpointing actual and modelled price.
 
-## 4.7 Raster Plots, Animations & Utilities
+## 4.7 Raster Plots
 - **Raster Plots**: For dozens of streams, you MUST plot dense temporal heatmaps (x-axis time, y-axis variables) utilizing `rasterized=True`.
-- **Animations**: You MUST utilize animated GIFs for dynamic topological changes, employing fixed bounding boxes via a measuring pre-pass over all frames. You MUST include a bottom scrubber strip with a moving playhead.
-- **Progress Bars**: You MUST utilize plain `from tqdm import tqdm`. You MUST NOT utilize `tqdm.auto`.
+
+## 4.8 Animations & Utilities
+- **Progress Bars**: You MUST utilize a visual progress bar (`from tqdm import tqdm`) since animation rendering inherently requires significant processing time.
+- **Configuration & Metadata**: 
+  - You MUST define `ANIMATION_FPS`, `SKIP_INTERVALS`, and `MAX_FRAMES_TO_RENDER` as top-level constants.
+  - You MUST format the rendering metadata breakdown as explicit equations displaying the formula, substituted variables, and final result (e.g., `Frames Remaining = N_total / SKIP_INTERVALS = 1000 / 10 = 100`). You MUST print these equations *before* starting the render loop for: Total timesteps ($N_{total}$), Frames remaining ($\lceil N_{total} / \text{SKIP\_INTERVALS} \rceil$), Frames to render ($N_{render}$), GIF Duration ($N_{render} / \text{ANIMATION\_FPS}$), Total duration covered ($T_{duration}$), and Temporal Compression Ratio ($T_{duration}$ in days / GIF Duration in seconds).
+- **Scrubber Strip**: 
+  - You MUST include a bottom "scrubber strip" with a bold vertical playhead line updating every frame.
+  - **Plot**: You MUST plot a high-level macro metric as a background reference.
+  - **X-axis**: You MUST place labeled major ticks exclusively on meaningful macro-temporal boundaries (e.g., Mondays) aligning with Temporal Axes rules.
+  - **Y-axis**: You MUST omit Y-axis tick labels to save space.
+  - **Legend**: You MUST omit the timeline legend unless there is explicitly available negative space (e.g., an empty cell in a 3x2 grid for 5 subplots).
+- **Main Layout & Anti-Jitter**:
+  - **Global Axis Locking**: You MUST explicitly calculate global min/max across the entire dataset and statically lock the axis limits (`set_xlim`, `set_ylim`) before the animation loop begins to prevent jitter.
+
 
 # 5. Exhaustive Plotting Constraints
 - You MUST generate comprehensive, exhaustive plots iterating over ALL individual categories or streams. You MUST NOT cherry-pick aggregated plots.
 - You MUST explicitly run negative checks to confirm unexpected features are absent.
+- **Progress Bars**: If the rendering of ANY visualization will take a significant amount of time, you MUST utilize a visual progress bar (`from tqdm import tqdm`). You MUST NOT utilize `tqdm.auto`.
 - CITRA MUST act purely as an interface for *how* to render data. It is strictly forbidden from making analytical or ontological decisions (the *what*).

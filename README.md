@@ -6,7 +6,7 @@ by www.arianprabowo.com
 
 ## A Tour of CITRA
 
-Let's take a tour of the CITRA plotting style guide through 3 distinct examples using the METR-LA dataset ([Paper](https://arxiv.org/abs/2206.09113) | [Code](https://github.com/GestaltCogTeam/STEP)).
+Let's take a tour of the CITRA plotting style guide through 4 distinct examples using the METR-LA dataset ([Paper](https://arxiv.org/abs/2206.09113) | [Code](https://github.com/GestaltCogTeam/STEP)).
 
 ### 1. Periodic Variance and Overlapping Distributions
 ![CITRA Features: Periodic variance, step histograms, and semantic x-axis](metrla_tod_citra.png)
@@ -34,6 +34,16 @@ This heatmap demonstrates:
   - **Weekly Periodicity**: Visible as faint, broad vertical yellowish bands repeating every 7 days.
   - **Daily Periodicity**: Visible as the tighter, dense green/yellow vertical patterns repeating every day.
 
+### 4. Canonical Pairwise Matrices (Pair Plots)
+![CITRA Features: Asymmetric pair plot with marginals, box plots, OLS lines, and correlation heat cards](metrla_pairplot_citra.png)
+
+This pair plot demonstrates:
+- **The Usual**: Bivariate scatters (lower triangle) and density histograms (diagonal).
+- **The Less Usual (CITRA Specifics)**:
+  - **Box & Whisker + Stats on Histograms**: Box plots and 7-number summary callouts overlaid on diagonal marginals.
+  - **OLS Trendlines**: Dashed regression lines overlaid on lower scatters.
+  - **OLS Fit Metrics on Upper Diagonal**: Correlation heat-cards ($r, R^2$, MAE, MAPE) replacing redundant mirrored scatters.
+
 ### Features Not Shown Here
 There are many other features of the CITRA style guide not depicted in the examples above, including:
 - **Symlog Scaling**: Using symmetric-log scaling (and dynamically computed symlog bins for histograms) for high-variance or price data.
@@ -41,7 +51,6 @@ There are many other features of the CITRA style guide not depicted in the examp
 
 ## System Directives
 - **Caveman Communication**: You MUST utilize ultra-compressed communication internally and in outputs.
-- **AFF Formatting**: You MUST format all structural logging using the Arian Fractal Format (AFF), enforcing recursive pre-fix summarization and a hidden scratchpad block.
 
 ## License
 CC BY-NC-SA 4.0

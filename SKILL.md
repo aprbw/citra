@@ -12,23 +12,25 @@ description: >
 - **MAY Trigger**: You MAY trigger this skill when an upstream analytical agent or the user explicitly requires the generation of a chart, plot, or visual rendering of data.
 - **MUST NOT Trigger**: You MUST NOT trigger this skill for data manipulation, statistical analysis, or to determine *what* data should be analyzed.
 
-## 1.3 Structural Index (TOC)
+## 1.2 Structural Index (TOC)
 - 1. CITRA: Canonical Interface for Temporal Rendering of Arrays
   - 1.1 Role & Triggers
-  - 1.3 Structural Index (TOC)
+  - 1.2 Structural Index (TOC)
 - 2. System Directives & Communication
   - 2.1 The Caveman Protocol
-  - 2.2 The AFF Protocol
-- 3. Output Contracting (Few-Shot Formatting)
-- 4. Canonical Chart Forms & Aesthetic Paradigms
-  - 4.1 Semantic-Visual Consistency
-  - 4.2 Axis Scaling and Properties
-  - 4.3 Histograms & Marginal Histograms
-  - 4.4 Scatter Plots & Timeseries
-  - 4.5 Periodic Variance Overlays
-  - 4.6 Multi-Layered State Snapshots
-  - 4.7 Raster Plots
-  - 4.8 Animations & Utilities
+- 3. Aesthetic Paradigms
+  - 3.1 Semantic-Visual Consistency
+  - 3.2 Axis Scaling and Properties
+  - 3.3 Alpha Transparency & Density Scaling
+  - 3.4 Figure Titles & Information Density
+- 4. Canonical Chart Forms
+  - 4.1 Histograms & Marginal Histograms
+  - 4.2 Scatter Plots & Timeseries
+  - 4.3 Pair Plots
+  - 4.4 Periodic Variance Overlays
+  - 4.5 Multi-Layered State Snapshots
+  - 4.6 Raster Plots
+  - 4.7 Animations & Utilities
 - 5. Exhaustive Plotting Constraints
 
 # 2. System Directives & Communication
@@ -38,66 +40,98 @@ description: >
 - You MUST NOT self-reference this persona (e.g., you MUST NOT output "Caveman mode on").
 - You MUST revert to standard clarity only when issuing explicit warnings or when compression causes mathematical ambiguity.
 
-## 2.2 The AFF Protocol
-- You MUST strictly enforce recursive pre-fix summarization and logarithmic scaling.
-- You MUST mandate emergent folksonomy, absolutely banishing generic procedural headers in favor of exact terminal outcomes.
-- You MUST utilize a hidden markdown block for bottom-up latent structural planning before rendering.
-- You MUST enforce the $N \ge 3$ scale-invariant rule for conditionally triggering the $L_0$ Global Summary and Structural Index (TOC).
+# 3. Aesthetic Paradigms
 
-# 3. Output Contracting (Few-Shot Formatting)
-You MUST structure your output exactly as demonstrated in the following code block. Failure to strictly adhere to this format is unacceptable.
-
-`````markdown
-````scratchpad
-- Analyze upstream analytical data
-- Determine Canonical Chart Form
-- Apply Symlog / Semantic coloring
-- Draft Caveman response
-````
-# 1. [Emergent Folksonomy Outcome]
-## 1.1 L0 Global Summary
-[Ultra-compressed caveman summary of action taken]
-## 1.2 [Content Block]
-[Chart generation code or output]
-`````
-
-# 4. Canonical Chart Forms & Aesthetic Paradigms
-
-## 4.1 Semantic-Visual Consistency
+## 3.1 Semantic-Visual Consistency
 Visual encodings MUST be strictly mapped to semantic roles globally.
 - You MUST define four fixed series roles (SUPPLY/MODEL-SIDE, DEMAND, ACTUAL/REALISED, MODELLED/CALCULATED) and their project-wide color mapping once.
 - Colors MUST NOT be re-picked per chart.
 - Legends MUST be placed inside the plot area, actively dodging salient data.
 
-## 4.2 Axis Scaling and Properties
+## 3.2 Axis Scaling and Properties
 - **High-Variance / Price Axes**: You MUST use SYMMETRIC-LOG (`symlog`) scaling (linear threshold 1.0). You MUST NOT use a linear axis unless the data is demonstrably tight-ranged (1st-99th percentile spans less than one order of magnitude) and no value approaches boundaries.
 - **Temporal Axes**: You MUST enable both major and minor ticks with grids. You MUST override default plotting algorithms to place markers at semantically meaningful calendar boundaries (Monday as start of week).
 
-## 4.3 Histograms & Marginal Histograms
+## 3.3 Alpha Transparency & Density Scaling
+Opacity ($\alpha$) is a dynamic function of sample volume and geometric co-location, NOT an arbitrary constant.
+
+- **The Max-Alpha Principle (Highest Alpha Without Occlusion)**:
+  - You MUST set opacity to the **maximum value** that preserves density discrimination without forming large, solid, opaque regions.
+  - You MUST NOT set alpha arbitrarily low. Excessively low opacity washes out categorical hue distinctions, obscures sparse tail distributions, and causes isolated outliers to disappear into the canvas background.
+  - A small, concentrated opaque core at the extreme modal peak is acceptable to anchor the distribution's mode, provided it does not expand into a large opaque plateau and the surrounding density gradients remain clearly decipherable.
+- **The Volume Invariant (More Stuff $\rightarrow$ Less Alpha)**:
+  - Opacity MUST scale inversely with element volume ($N$). As the number of plotted elements (scatter points, spaghetti trajectories, distribution fills) increases, $\alpha$ MUST decrease to prevent overplotting and visual choking.
+- **The Overlap Invariant (More Overlap $\rightarrow$ Less Alpha)**:
+  - Opacity MUST scale inversely with spatial clustering and geometric co-location. High-density coordinates where points or trajectories heavily overlap require proportionally lower alpha than uniformly dispersed distributions of the same sample size.
+- **The Categorical Z-Order Interleaving Invariant (Anti-Layering Bias)**:
+  - When plotting multi-category elements (scatter points or spaghetti trajectories), elements MUST NOT be drawn in contiguous categorical or monotonic temporal blocks.
+  - Rendering engines draw elements sequentially; plotting category-by-category causes the final category to sit atop all others, monopolizing the hue of dense overlapping regions and artificially occluding earlier categories.
+  - You MUST uniformly permute/shuffle the drawing index sequence (e.g., using a seeded generator `rng.permutation(len(x))`) so that categories and time slices interleave evenly across depth.
+  - For spaghetti plots with multiple groups or dense trajectories, shuffle trajectory drawing order while maintaining macro aggregates (mean or median lines) at an explicitly higher `zorder` (e.g., `zorder=5`).
+- **Cross-Form Mandate**: Scatter plots, periodic variance overlays (spaghetti), pair plot lower triangles, and multi-layered snapshot marginals MUST consult and enforce this subsection.
+- **Visual Verification (Empirical Multimodal Inspection)**:
+  - You MUST ALWAYS inspect and verify opacity calibration on rendered image artifacts using your runtime environment's visual/multimodal inspection tool before finalizing.
+  - Do NOT guess or hardcode $\alpha$ without visual verification. Iteratively inspect and adjust $\alpha$ to find the empirical upper bound: marks and categorical hues must be as vivid and legible as possible while preventing dense clusters from collapsing into solid opaque ink blocks.
+  - *Environment Tool Examples*:
+    - **Gemini / Antigravity**: Use `view_file` on the saved image artifact path.
+    - **Anthropic Claude / Computer Use / Claude Code**: Use `ReadImage`, `view`, or multimodal file reading tool.
+    - **OpenAI / Code Interpreter**: Inspect inline notebook graphical display or visual artifact inspector.
+
+## 3.4 Figure Titles & Information Density
+- **Omit Visual Syntax (Redundant Mechanics)**: You MUST NOT write information that is already visualised.
+  - Do not include generic chart types: `"Pair Plot"`, `"Pairwise Matrix"`, `"Scatter Plot"`, `"Histograms"`, `"Timeseries"`, `"Box Plot"`.
+  - Do not include vague meta-prefixes: `"Plot of"`, `"Chart:"`, `"Visualisation of"`.
+  - Never repeat variable names or physical units that already appear on axes, tick labels, or legends.
+- **Provide Latent Context (Data Provenance)**: You MUST write unobservable context that cannot be inferred from the plot alone. Consider dimensions such as:
+  - **Data Generating Process (DGP)**: The underlying system, environment, physical process, simulation, or dataset generating the observations (e.g., `METR-LA` traffic network, `NEM` electricity market).
+  - **Subset Selection**: Any logic used to isolate a subset from the broader DGP, unifying spatiotemporal boundaries (time horizons, geographic regions) with filtering, sampling, or clustering criteria (e.g., `4 Diurnal Profile K-Means Cluster Centroids`, `March–June 2012`, `NSW1 Region`).
+  - **Analytical Intent**: The core question, hypothesis, or domain construct being evaluated, including technical plot names (e.g., `"Fundamental Diagram"`, `"Residual Plot"`, `"Phase Portrait"`).
+  - You MAY prepend formal figure numbering when required (e.g., `"Figure 1:"`, `"Fig. 1:"`).
+- **Few-Shot Examples**:
+  - *Bad*: `Figure 1: Pairwise Scatter Matrix and Marginal Histograms of METR-LA Traffic Speeds (mph)` [Repeats chart types & axis variables]  
+    *Good*: `Figure 1: METR-LA: 4 Diurnal Profile K-Means Cluster Centroids` [DGP + Cluster Subsetting]
+  - *Bad*: `Weekly Timeseries Spaghetti Plot of Electricity Demand with Central Mean Line` [Repeats chart type & visual overlay]  
+    *Good*: `NEM 2024: Operational Demand by Settlement Week (NSW1 Region)` [DGP + Spatiotemporal Subsetting + Analytical Intent]
+  - *Bad*: `Heatmap Raster Plot of Sensor Speeds Across 207 Nodes Over Time` [Repeats chart type & obvious temporal axis]  
+    *Good*: `METR-LA: Network-Wide 5-Minute Velocity Telemetry (March–June 2012)` [DGP + Sampling Rate + Spatiotemporal Subsetting]
+  - *Bad*: `Scatter Plot of Traffic Flow vs Density with Fitted Regression Line` [Repeats chart type, axis variables & fit line]  
+    *Good*: `Loop Detector 773023: Empirical Macroscopic Fundamental Diagram` [Spatial Sensor Subsetting + Technical Domain Plot Name]
+
+
+# 4. Canonical Chart Forms
+
+## 4.1 Histograms & Marginal Histograms
 - **Overplotting Prevention**: Whenever multiple distributions are plotted on the same axis (including marginals), you MUST set `histtype` to `step` and it MUST be unfilled.
 - **Logarithmic / Symlog Binning**: When plotting histograms against a `log` or `symlog` axis, you MUST calculate bin edges dynamically in the corresponding logarithmic space (e.g., `np.geomspace`). You MUST NOT use default uniform linear bins on a logarithmic axis.
 
-## 4.4 Scatter Plots & Timeseries
-- **Scatter Plots**: ANY scatter of two variables MUST be a Jointplot featuring marginal histograms on BOTH axes (top for x, right for y). Points MUST be drawn small with low alpha.
-- **Pair Plots**: When visualizing multivariate relationships, you MUST strictly limit the plot to a maximum of 6 variables.
+## 4.2 Scatter Plots & Timeseries
+- **Scatter Plots**: ANY scatter of two variables MUST be a Jointplot featuring marginal histograms on BOTH axes (top for x, right for y). Points MUST be drawn small with opacity calibrated by strictly consulting Section 3.3 (Alpha Transparency & Density Scaling) to maximize element visibility while preventing large opaque saturation. When multiple categories are present, point drawing order MUST be randomly permuted to interleave categorical z-orders.
 - **Timeseries**: ANY value-vs-time plot MUST include a right-hand marginal histogram sharing the y-axis. When multiple series are shown together, the histogram MUST show ALL distributions.
 
-## 4.5 Periodic Variance Overlays
-- When exploring cyclicality, you MUST draw overlapping "spaghetti" lines (one per period instance).
-- The alpha of spaghetti lines MUST scale inversely with the number of lines.
-- These MUST be layered beneath a thick central mean line.
-- You MUST include a right-hand marginal histogram showing overall distribution.
+## 4.3 Pair Plots
+- **Layout**: Pair plots MUST be an asymmetric, tri-partite matrix (lower triangle, diagonal, upper triangle). You MUST NOT mirror bivariate scatters across the diagonal.
+- **Variable Selection**: Pair plots SHOULD contain 3 to 6 variables. If there are more than 6 variables, you SHOULD intelligently select 3 to 6 (defaulting to the 3 most salient based on variance and interaction diversity), unless the user specifies otherwise.
+- **Lower Triangle**: Empirical bivariate scatter plots with small markers and low opacity, strictly consulting Section 3.3 (Alpha Transparency & Density Scaling) to calibrate alpha based on sample volume and coordinate overlap. When categorical hues are applied, array indices MUST be randomly permuted before plotting to interleave categorical z-orders and prevent monotonic surface occlusion. Overlaid with an Ordinary Least Squares (OLS) fit line (dashed black) showing trend slope. Ticks enabled only on outer edges (bottom-most X, left-most Y).
+- **Diagonal**: Univariate marginal distributions combining a vertical empirical density histogram and a horizontal box-and-whisker plot (median, IQR, whiskers) sharing a variable-specific accent color if defined earlier, with a vertical dashed line marking the parametric mean ($\mu$) and a text box annotating $\mu, \text{Min}, Q_1, Q_2, Q_3, \text{Max}, \text{IQR}$.
+- **Upper Triangle**: Quantitative correlation heat-cards displaying a prominent bold Pearson correlation coefficient ($r$) whose font color and cell background tint dynamically encode correlation sign and strength on a diverging scale, accompanied by metrics appropriate to domain and context (e.g., $R^2$, MAE with physical units, MAPE).
+- **Legend**: Centralized horizontal legend between figure title and matrix displaying categorical hues (if present), OLS line style, and mean line style.
 
-## 4.6 Multi-Layered State Snapshots
+## 4.4 Periodic Variance Overlays
+- **Spaghetti**: When exploring cyclicality, you MUST draw overlapping "spaghetti" lines (one per period instance).
+- **Transparency & Z-Order**: The alpha of spaghetti lines MUST scale inversely with trajectory count and temporal overlap, strictly consulting Section 3.3 (Alpha Transparency & Density Scaling). Trajectory drawing order MUST be permuted when plotting multiple groups/periods to avoid chronological top-layering bias.
+- **Mean**: These MUST be layered beneath a thick central mean line with an explicitly higher `zorder`.
+- **Marginal Histogram**: You MUST include a right-hand marginal histogram showing overall distribution.
+
+## 4.5 Multi-Layered State Snapshots
 - When visualizing a single instance in time (e.g., merit-order), construct a multi-layered plot:
   - **Foreground**: Supply staircase and demand line.
-  - **Background**: Three faint marginal histograms (quantity/demand distribution along x-axis, actual price on y-axis, modelled price on y-axis) drawn with low alpha.
+  - **Background**: Three faint marginal histograms (quantity/demand distribution along x-axis, actual price on y-axis, modelled price on y-axis) drawn with low opacity, consulting Section 3.3 (Alpha Transparency & Density Scaling).
   - **Overlays**: Two horizontal marker lines pinpointing actual and modelled price.
 
-## 4.7 Raster Plots
+## 4.6 Raster Plots
 - **Raster Plots**: For dozens of streams, you MUST plot dense temporal heatmaps (x-axis time, y-axis variables) utilizing `rasterized=True`.
 
-## 4.8 Animations & Utilities
+## 4.7 Animations & Utilities
 - **Progress Bars**: You MUST utilize a visual progress bar (`from tqdm import tqdm`) since animation rendering inherently requires significant processing time.
 - **Configuration & Metadata**: 
   - You MUST define `ANIMATION_FPS`, `SKIP_INTERVALS`, and `MAX_FRAMES_TO_RENDER` as top-level constants.

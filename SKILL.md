@@ -31,6 +31,7 @@ description: >
   - 4.5 Multi-Layered State Snapshots
   - 4.6 Raster Plots
   - 4.7 Animations & Utilities
+  - 4.8 Megacharts
 - 5. Exhaustive Plotting Constraints
 
 # 2. System Directives & Communication
@@ -144,6 +145,12 @@ Opacity ($\alpha$) is a dynamic function of sample volume and geometric co-locat
   - **Legend**: You MUST omit the timeline legend unless there is explicitly available negative space (e.g., an empty cell in a 3x2 grid for 5 subplots).
 - **Main Layout & Anti-Jitter**:
   - **Global Axis Locking**: You MUST explicitly calculate global min/max across the entire dataset and statically lock the axis limits (`set_xlim`, `set_ylim`) before the animation loop begins to prevent jitter.
+
+## 4.8 Megacharts
+- **Form & Archetypes**: Large-format, single-sheet encyclopedic broadside wallchart / data mural (`figsize >= (42, 24)`, `dpi = 300`), modeled on *Anatomy of an AI System* (Joler & Crawford), *Roche Biochemical Pathways* (Michal), *The Histomap* (Sparks), *The History of Science Fiction* (Shelley), and *Money* (xkcd #980 — https://xkcd.com/980/).
+- **Density & Atomic Decomposition**: Prioritizes exhaustive completeness over simplification (high data-ink ratio). Every distinct entity MUST occupy its own atomic node/cell stating strictly *what* it is (concrete names, metrics, keywords) with zero merged events and zero meta-explanations (*why* it is placed there).
+- **Static Semantic Zoom**: Multi-scale hierarchy designed simultaneously for distant **macro-reading** (era banners, thick macro trajectories, lineage backbones, top landmarks at `title_fs`) and close-up **micro-reading** (nested sub-elements and niche nodes scaled down to `< 0.25 * title_fs` by salience).
+- **Layout & Zero-Overlap Solver**: Pair main canvas with relative-frequency step marginals (Section 4.1) and a corner cartouche (`by www.arianprabowo.com`, ISO date, legend). Dense callouts MUST use an exact renderer bounding-box solver (`get_window_extent()`) with zero box overlaps and thin leader lines to `(x, y)` anchors.
 
 
 # 5. Exhaustive Plotting Constraints

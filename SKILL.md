@@ -130,7 +130,11 @@ Opacity ($\alpha$) is a dynamic function of sample volume and geometric co-locat
   - **Overlays**: Two horizontal marker lines pinpointing actual and modelled price.
 
 ## 4.6 Raster Plots
-- **Raster Plots**: For dozens of streams, you MUST plot dense temporal heatmaps (x-axis time, y-axis variables) utilizing `rasterized=True`.
+- **Raster Grid**: For dozens of streams, you MUST plot dense temporal heatmaps (x-axis time, y-axis variables) utilizing `rasterized=True` and `interpolation='none'`.
+- **Histogram-Colorbar (Fused Value Distribution)**: You MUST replace plain colorbars with a fused vertical colorbar-histogram sharing the exact `cmap` and `norm` (`vmin`, `vmax`) of the raster:
+  - **Continuous Reference Strip**: Render a narrow continuous vertical colormap gradient strip along the left edge (`x < 0`), bounded on the left spine and separated from the histogram by a solid black vertical line at `x = 0`, keeping full-range color mapping legible even in empty or sparse bins.
+  - **Colormap-Filled Step Histogram**: Plot a horizontal histogram (`x >= 0`) of all raster cell values where each bin bar is filled with its corresponding `cmap(norm(bin_center))` color (with no internal horizontal borders between adjacent bars) and enclosed along its outer frequency profile by a single crisp black step outline. When the raster uses a nonlinear `norm` (e.g., `LogNorm`, `SymLogNorm`), compute bin edges dynamically in that transformed space (Section 4.1) and match the y-axis scale.
+  - **Axes, Grid & Header**: Place value ticks and variable/unit label on the **right** spine with light horizontal gridlines behind the histogram (`set_axisbelow(True)`), frequency ticks (`%` or density) on the **bottom** spine anchored at `0`, hide the top spine, and place a concise sample-count header above the panel (e.g., `dist. (n=...)`).
 
 ## 4.7 Animations & Utilities
 - **Progress Bars**: You MUST utilize a visual progress bar (`from tqdm import tqdm`) since animation rendering inherently requires significant processing time.

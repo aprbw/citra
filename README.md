@@ -33,6 +33,7 @@ This heatmap demonstrates:
   - **Dead Sensors**: Seen as empty horizontal line segments for specific sensor rows.
   - **Weekly Periodicity**: Visible as faint, broad vertical yellowish bands repeating every 7 days.
   - **Daily Periodicity**: Visible as the tighter, dense green/yellow vertical patterns repeating every day.
+- **Histogram-Colorbar**: Fuses the continuous colormap reference strip with a colormap-filled step histogram of all cell values (`n=7,094,304`), immediately quantifying both the ~8.1% zero/missing spike at 0 mph and the dominant 65–70 mph free-flow mode.
 
 ### 4. Canonical Pairwise Matrices (Pair Plots)
 ![CITRA Features: Asymmetric pair plot with marginals, box plots, OLS lines, and correlation heat cards](metrla_pairplot_citra.png)
